@@ -1,6 +1,6 @@
-
-/* AKR — wspólne komunikaty ze zdjęciami,
-   bez ingerencji w system pomiarowy */
+/* AKR — wspólne komunikaty v3
+   Zdjęcia + klikalne linki + mapy Google
+   Bez ingerencji w system pomiarowy */
 
 (function(){
   'use strict';
@@ -12,6 +12,7 @@
   const KEY='akr-notices-confirmed-v2';
 
   let seen={};
+
   try{
     seen=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
   }catch(e){}
@@ -94,6 +95,51 @@
       margin:0;
       white-space:pre-wrap;
       overflow-wrap:anywhere
+    }
+
+    /* KLIKALNE LINKI W KOMUNIKATACH */
+
+    .akr-notice-body .akr-notice-link,
+    .akr-announcement-card .akr-notice-link{
+      color:#ff767b;
+      text-decoration:underline;
+      overflow-wrap:anywhere
+    }
+
+    /* PRZYCISK MAPY GOOGLE */
+
+    .akr-notice-body .akr-notice-map-link,
+    .akr-announcement-card .akr-notice-map-link{
+      display:block;
+      box-sizing:border-box;
+      width:100%;
+      padding:15px 12px;
+      margin:12px 0;
+      background:#d71920;
+      border:1px solid #ef343a;
+      border-radius:9px;
+      color:#fff;
+      font-size:15px;
+      font-weight:900;
+      line-height:1.4;
+      text-align:center;
+      text-decoration:none;
+      white-space:normal;
+      cursor:pointer;
+      transition:background .15s ease
+    }
+
+    .akr-notice-body .akr-notice-map-link:hover,
+    .akr-announcement-card .akr-notice-map-link:hover{
+      background:#b9151b;
+      color:#fff;
+      text-decoration:none
+    }
+
+    .akr-notice-map-link:focus-visible,
+    .akr-notice-link:focus-visible{
+      outline:2px solid #fff;
+      outline-offset:3px
     }
 
     /* ZDJĘCIA W KOMUNIKATACH */
@@ -392,6 +438,118 @@
 
 
   // ==========================================
+  // BEZPIECZNE LINKI I MAPY GOOGLE
+  // ==========================================
+
+  function renderNoticeText(container,value){
+
+    const text=String(value||'');
+    const pattern=/https:\/\/[^\s<>"']+/gi;
+
+    container.replaceChildren();
+
+    let last=0;
+
+    for(const match of text.matchAll(pattern)){
+
+      const raw=match[0];
+      const index=match.index;
+
+      const address=raw.replace(/[.,;!?)]+$/g,'');
+
+      container.appendChild(
+        document.createTextNode(
+          text.slice(last,index)
+        )
+      );
+
+      try{
+
+        const url=new URL(address);
+
+        // Akceptujemy wyłącznie adresy HTTPS.
+        // Bez danych logowania w adresie.
+
+        if(
+          url.protocol!=='https:'||
+          url.username||
+          url.password
+        ){
+          throw new Error('Nieprawidłowy adres');
+        }
+
+        const link=document.createElement('a');
+
+        link.href=url.href;
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+
+        // Rozpoznawanie Google My Maps.
+        // Tylko tryb przeglądania mapy.
+
+        const isMap=
+          url.hostname==='www.google.com'&&
+          !url.port&&
+          /^\/maps\/d\/(?:u\/\d+\/)?viewer\/?$/.test(
+            url.pathname
+          )&&
+          /^[A-Za-z0-9_-]+$/.test(
+            url.searchParams.get('mid')||''
+          );
+
+        if(isMap){
+
+          link.className='akr-notice-map-link';
+
+          link.textContent=
+            '🗺️ OTWÓRZ MAPĘ ODCINKÓW';
+
+          link.setAttribute(
+            'aria-label',
+            'Otwórz mapę odcinków w nowej karcie'
+          );
+
+        }else{
+
+          link.className='akr-notice-link';
+          link.textContent=address;
+
+        }
+
+        container.appendChild(link);
+
+        // Zachowanie znaków interpunkcyjnych
+        // znajdujących się za adresem.
+
+        container.appendChild(
+          document.createTextNode(
+            raw.slice(address.length)
+          )
+        );
+
+      }catch(e){
+
+        // Nieprawidłowy adres pozostaje
+        // zwykłym tekstem.
+
+        container.appendChild(
+          document.createTextNode(raw)
+        );
+
+      }
+
+      last=index+raw.length;
+    }
+
+    container.appendChild(
+      document.createTextNode(
+        text.slice(last)
+      )
+    );
+  }
+
+
+  // ==========================================
   // IDENTYFIKACJA KOMUNIKATÓW
   // ==========================================
 
@@ -408,6 +566,7 @@
 
     // Zachowanie wcześniejszych potwierdzeń
     // komunikatów bez zdjęć.
+
     if(photo){
       parts.push(photo);
     }
@@ -468,7 +627,9 @@
 
       const p=document.createElement('p');
 
-      p.textContent=k.tresc||'';
+      // Obsługa zwykłego tekstu, linków i map.
+
+      renderNoticeText(p,k.tresc);
 
       const photo=document.createElement('div');
 
@@ -509,6 +670,7 @@
     const id=fingerprint(newest);
 
     // Starsze komunikaty nie trafiają do kolejki.
+
     for(const item of items.slice(1)){
       seen[fingerprint(item)]=true;
     }
@@ -533,8 +695,13 @@
         .textContent=newest.tytul||
           'Komunikat organizatora';
 
-      overlay.querySelector('.akr-notice-body')
-        .textContent=newest.tresc||'';
+      // Obsługa linków również w oknie
+      // nowego komunikatu.
+
+      renderNoticeText(
+        overlay.querySelector('.akr-notice-body'),
+        newest.tresc
+      );
 
       renderPhoto(
         overlay.querySelector('.akr-notice-photo'),
