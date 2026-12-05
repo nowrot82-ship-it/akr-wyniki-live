@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKR TIME SYNC v1.0 TEST</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:20px;
+}
+h1{
+ font-size:clamp(26px,5vw,48px);
+ margin:10px 0;
+}
+.red{color:#ff3038}
+.subtitle{
+ color:#999;
+ letter-spacing:2px;
+ font-size:12px;
+ margin-bottom:24px;
+}
+.panel{
+ background:#141414;
+ border:1px solid #333;
+ border-radius:14px;
+ padding:18px;
+ margin:14px 0;
+}
+.reference{
+ border:2px solid #df202b;
+}
+.label{
+ color:#aaa;
+ font-size:13px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+.clock{
+ font-size:clamp(28px,8vw,82px);
+ font-weight:900;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+#syncClock{color:#40e783}
+#systemClock{color:#ddd}
+#offset{
+ font-size:42px;
+ font-weight:bold;
+}
+#status{
+ padding:15px;
+ border-radius:10px;
+ background:#222;
+ font-weight:bold;
+ color:#ffca42;
+}
+.details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.value{
+ font-size:21px;
+ font-weight:bold;
+}
+select,button{
+ background:#222;
+ color:#fff;
+ border:1px solid #555;
+ border-radius:8px;
+ padding:14px;
+ font-size:16px;
+ margin:5px;
+}
+button{cursor:pointer}
+footer{
+ color:#888;
+ font-size:12px;
+ line-height:1.6;
+ padding:18px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1><span class="red">AKR</span> TIME SYNC</h1>
+<div class="subtitle">v1.0 • TEST SYNCHRONIZACJI</div>
+
+<select id="device">
+ <option value="Tablet 10S">TABLET 10S</option>
+ <option value="Tablet 30S">TABLET 30S</option>
+ <option value="Laptop 1">LAPTOP 1</option>
+ <option value="Laptop 2">LAPTOP 2</option>
+ <option value="Telefon">TELEFON</option>
+</select>
+
+<div class="panel reference">
+ <div class="label">CZAS PO KOREKCIE</div>
+ <div class="clock" id="syncClock">--:--:--.---</div>
+</div>
+
+<div class="panel">
+ <div class="label">CZAS SYSTEMOWY</div>
+ <div class="clock" id="systemClock">--:--:--.---</div>
+</div>
+
+<div class="panel">
+ <div class="label">KOREKTA ZEGARA</div>
+ <div id="offset">---</div>
+ <p id="direction">Oczekiwanie na pomiar</p>
+</div>
+
+<div id="status">ŁĄCZENIE Z FIREBASE...</div>
+
+<div class="details">
+
+ <div class="panel">
+  <div class="label">POŁĄCZENIE</div>
+  <div class="value" id="connection">---</div>
+ </div>
+
+ <div class="panel">
+  <div class="label">OSTATNI ODCZYT KOREKTY</div>
+  <div class="value" id="lastSync">---</div>
+ </div>
+
+ <div class="panel">
+  <div class="label">LICZBA ODCZYTÓW</div>
+  <div class="value" id="samples">0</div>
+ </div>
+
+ <div class="panel">
+  <div class="label">ZMIENNOŚĆ KOREKTY</div>
+  <div class="value" id="spread">---</div>
+ </div>
+
+</div>
+
+<button id="resync">SYNCHRONIZUJ PONOWNIE</button>
+<button id="fullscreen">PEŁNY EKRAN</button>
+
+<footer>
+ AKR WYNIKI LIVE • SYSTEM DIAGNOSTYCZNY<br>
+ Korekta szacowana na podstawie Firebase.<br>
+ Brak zapisu pomiarów i komend rajdowych.<br>
+ Rozdzielczość 1 ms nie oznacza dokładności 1 ms.
+</footer>
+
+</main>
+
+<script type="module">
+
+import {initializeApp}
+from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+
+import {getDatabase,ref,onValue,goOffline,goOnline}
+from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
+
+const firebaseConfig={
+ apiKey:'AIzaSyCU1FXL73n3NXloigcNEBREIYfClktYLbQ',
+ authDomain:'akr-start-timer-remote.firebaseapp.com',
+ databaseURL:'https://akr-start-timer-remote-default-rtdb.europe-west1.firebasedatabase.app',
+ projectId:'akr-start-timer-remote',
+ appId:'1:463101905862:web:64c889a447de22ece380c7'
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+
+const $=id=>document.getElementById(id);
+
+let connected=false;
+let offset=null;
+let anchorEpoch=null;
+let anchorPerf=null;
+let history=[];
+let count=0;
+let unsubscribe=null;
+let reconnectTimer=null;
+
+function pad(n,len=2){
+ return String(n).padStart(len,'0');
+}
+
+function formatTime(epoch){
+ const d=new Date(epoch);
+ return pad(d.getHours())+':'+
+ pad(d.getMinutes())+':'+
+ pad(d.getSeconds())+'.'+
+ pad(d.getMilliseconds(),3);
+}
+
+function setStatus(text,color){
+ $('status').textContent=text;
+ $('status').style.color=color;
+}
+
+function updateStatus(){
+
+ $('connection').textContent=
+ connected?'ONLINE':'OFFLINE';
+
+ $('connection').style.color=
+ connected?'#40e783':'#ff4040';
+
+ if(!connected){
+  setStatus(
+   offset===null
+   ?'OCZEKIWANIE NA POŁĄCZENIE'
+   :'OFFLINE – OSTATNIA KOREKTA',
+   '#ffca42'
+  );
+ }else if(offset===null){
+  setStatus('OCZEKIWANIE NA KOREKTĘ','#ffca42');
+ }else{
+  setStatus('KOREKTA CZASU AKTYWNA','#40e783');
+ }
+}
+
+function applyOffset(value){
+
+ if(!connected || typeof value!=='number'
+    || !Number.isFinite(value)) return;
+
+ offset=value;
+ anchorEpoch=Date.now()+offset;
+ anchorPerf=performance.now();
+
+ count++;
+ history.push(offset);
+
+ if(history.length>30) history.shift();
+
+ $('offset').textContent=
+ (offset>0?'+':'')+Math.round(offset)+' ms';
+
+ $('direction').textContent=
+ offset>0
+ ?'Zegar systemowy spóźnia się'
+ :offset<0
+ ?'Zegar systemowy spieszy się'
+ :'Brak wykrytej korekty';
+
+ $('lastSync').textContent=formatTime(Date.now());
+ $('samples').textContent=count;
+
+ $('spread').textContent=
+ history.length>1
+ ?Math.round(Math.max(...history)-Math.min(...history))+' ms'
+ :'Za mało danych';
+
+ updateStatus();
+}
+
+function subscribeOffset(){
+
+ if(unsubscribe) unsubscribe();
+
+ unsubscribe=onValue(
+  ref(db,'.info/serverTimeOffset'),
+  snapshot=>applyOffset(snapshot.val()),
+  error=>setStatus('BŁĄD ODCZYTU: '+error.code,'#ff4040')
+ );
+}
+
+onValue(ref(db,'.info/connected'),snapshot=>{
+
+ connected=snapshot.val()===true;
+
+ if(connected){
+  subscribeOffset();
+ }else if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
+ updateStatus();
+});
+
+function tick(){
+
+ $('systemClock').textContent=formatTime(Date.now());
+
+ if(anchorEpoch!==null){
+  const corrected=
+   anchorEpoch+performance.now()-anchorPerf;
+
+  $('syncClock').textContent=formatTime(corrected);
+ }
+
+ requestAnimationFrame(tick);
+}
+
+function reconnect(){
+
+ if(reconnectTimer) return;
+
+ offset=null;
+ anchorEpoch=null;
+ anchorPerf=null;
+
+ $('syncClock').textContent='--:--:--.---';
+ $('offset').textContent='---';
+ $('direction').textContent='Oczekiwanie na pomiar';
+ $('lastSync').textContent='---';
+
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
+ connected=false;
+ goOffline(db);
+ updateStatus();
+
+ reconnectTimer=setTimeout(()=>{
+  reconnectTimer=null;
+  goOnline(db);
+ },1000);
+}
+
+$('resync').addEventListener('click',reconnect);
+
+$('fullscreen').addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+  }else{
+   await document.documentElement.requestFullscreen();
+  }
+ }catch(error){
+  console.warn(error);
+ }
+});
+
+try{
+ const saved=localStorage.getItem('akr_time_sync_device');
+ if(saved) $('device').value=saved;
+
+ $('device').addEventListener('change',()=>{
+  localStorage.setItem(
+   'akr_time_sync_device',
+   $('device').value
+  );
+ });
+}catch(error){
+ console.warn(error);
+}
+
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden) reconnect();
+});
+
+tick();
+
+</script>
+</body>
+</html>
