@@ -10,7 +10,54 @@ html,body{width:100%;max-width:100%;margin:0}main,.layout,.video-wrap,aside,.pan
 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:transparent;padding:8px 0}.controls button,.controls a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;font-size:13px;font-weight:bold;border-radius:6px;padding:10px;text-decoration:none}.controls a{background:#d00018;color:white}.screen.expanded{position:fixed!important;inset:0;z-index:9999;height:100dvh!important;width:100%!important}.expanded .picture{width:min(100vw,56.25dvh);height:100%;aspect-ratio:9/16}.exit{min-width:44px;min-height:44px}#status:empty,#blad:empty,#meta:empty,#nazwa-imprezy:empty{display:none}
 
 #tv-announcements summary{padding:15px;font-weight:bold;cursor:pointer;overflow-wrap:anywhere}#ann-list{padding:0 12px 12px;color:#ccc;font-size:14px}.ann-item{padding:12px 0;border-top:1px solid #444;overflow-wrap:anywhere}.ann-item h3{margin:6px 0;color:white;font-size:16px}.ann-body{white-space:pre-wrap;line-height:1.45}.ann-date{font-size:12px;color:#bbb}#ann-popup[hidden]{display:none!important}#ann-popup{position:fixed;z-index:10001;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,480px);max-height:85vh;overflow:auto;background:#202124;border:2px solid #d00018;border-radius:10px;box-shadow:0 8px 30px #0009;color:white}#ann-popup strong{display:block;background:#d00018;padding:12px}#ann-popup-content{padding:14px;overflow-wrap:anywhere}#ann-popup button{display:block;margin:0 12px 12px;width:calc(100% - 24px)}
-</style></head><body><header><img src="./logo-akr-live-tv.png" alt="AKR LIVE TV"><div class="season">TRANSMISJE LIVE <span style="color:red">//</span></div></header><main><div class="layout"><div class="video-wrap"><section class="screen" id="screen" aria-label="Odtwarzacz transmisji"><div class="picture" id="picture"><div class="waiting"><img src="./logo-akr-live-tv.png" alt=""><h2>OCZEKUJEMY NA TRANSMISJĘ</h2><p>Film testowy AKR z Facebooka</p><button id="loadVideo">▶ Odtwórz film</button></div></div><button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button></section><div class="controls"><button id="full" aria-label="Pełny ekran">⛶ PEŁNY EKRAN</button><a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">FACEBOOK ↗</a></div></div><aside><section class="panel" id="live-results"><div class="heading">WYNIKI LIVE</div><div class="stage" id="nazwa-imprezy"></div><div class="stage" id="status" role="status">Łączenie z systemem wyników…</div><div id="filters" hidden><div class="tv-filters"><label>ODCINEK<select id="wybor-os"><option value="1">OS1</option><option value="2">OS2</option><option value="3">OS3</option><option value="4">OS4</option><option value="5">OS5</option><option value="6">OS6</option></select></label><label>KLASA<select id="klasa"><option value="">GENERALNA</option></select></label></div><div class="tv-modes"><button id="na">WYNIK NA OS</button><button id="po">WYNIK PO OS</button></div><div class="stage" id="tytul"></div></div><div id="blad" role="alert"></div><div class="results" id="tabela"><div class="empty">Ładowanie wyników…</div></div><div class="stage" id="meta"></div><button class="action" id="results" hidden>KLASYFIKACJA GENERALNA ›</button></section><section class="panel" id="tv-announcements"><details><summary>📢 KOMUNIKATY ORGANIZATORA <span id="ann-count"></span></summary><div id="ann-list" aria-live="polite">Oczekiwanie na komunikaty…</div></details></section></aside></div></main><section id="ann-popup" hidden role="region" aria-label="Nowy komunikat organizatora"><strong>📢 KOMUNIKAT ORGANIZATORA</strong><div id="ann-popup-content" aria-live="assertive"></div><button id="ann-read" type="button">PRZECZYTANO</button></section><script>
+
+/* V7: nieruchomy odtwarzacz i niezależne przewijanie wyników */
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none}header img{max-height:76px;object-fit:contain;object-position:left}
+main{flex:1;min-height:0;width:100%;margin:0 auto;overflow:hidden;display:flex;flex-direction:column}
+.layout{flex:1;min-height:0;align-items:stretch}
+.video-wrap{min-height:0;display:flex;flex-direction:column;justify-content:center;margin:0 auto}
+.screen:not(.expanded){width:min(100%,460px,calc((100dvh - 190px)*.5625));flex:none}
+.controls{flex:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls .home-link{background:#303238}
+aside{display:flex;flex-direction:column;min-height:0;gap:8px}
+#live-results{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
+#live-results > :not(#tabela){flex:none}
+#live-results #tabela{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:0}
+#tv-announcements{flex:none;margin:0;max-height:40%;overflow:auto;overscroll-behavior:contain}
+#tv-announcements summary{padding:10px;font-size:13px}
+@media(max-width:700px){
+.layout{display:flex;flex-direction:column;gap:6px}
+header img{max-height:58px}
+.video-wrap{flex:none;justify-content:flex-start}
+.screen:not(.expanded){width:min(100%,25.3125svh,calc(max(70px,100dvh - 420px)*.5625))}
+.controls{gap:5px;padding:5px 0}
+.controls button,.controls a{font-size:11px;padding:6px 3px;min-height:38px}
+aside{flex:1;gap:5px}
+#live-results .heading{padding:7px 10px}
+#live-results .stage{padding:3px 10px}
+#live-results .tv-filters,#live-results .tv-modes{padding:3px 8px;gap:5px}
+#live-results .tv-filters select{padding:5px;margin-top:2px}
+#live-results .tv-modes button{padding:6px 3px}
+#live-results .action{margin:5px 10px;padding:7px;width:calc(100% - 20px)}
+#live-results .crew{padding:9px 2px}
+.waiting{padding:5px}.waiting h2{font-size:clamp(9px,2.5vw,15px);margin:8px 0}.waiting p{font-size:11px;margin:5px 0}.waiting button{padding:7px;font-size:11px}
+}
+@media(max-height:500px) and (max-width:700px){.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.screen:not(.expanded){width:min(100%,calc(max(60px,100dvh - 150px)*.5625))}.video-wrap{min-height:0}.controls{grid-template-columns:repeat(3,minmax(0,1fr))}#live-results > #filters{max-height:40%;overflow:auto}}
+
+/* V8: wspólne przewijanie wyników, filtrów i komunikatów */
+aside{display:block;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#live-results{display:block;margin:0 0 8px;min-height:0}
+#live-results #tabela{overflow:visible;max-height:none;min-height:0}
+#tv-announcements{max-height:none;overflow:hidden;margin:0 0 4px}
+#live-results > #filters{max-height:none;overflow:visible}
+@media(max-width:700px){
+.screen:not(.expanded){width:min(100%,25.3125svh,calc(max(70px,100dvh - 270px)*.5625))}
+aside{flex:1 1 0;min-height:0}
+}
+@media(max-height:500px) and (max-width:700px){.screen:not(.expanded){width:min(100%,calc(max(60px,100dvh - 150px)*.5625))}}
+</style></head><body><header><img src="./logo-akr-live-tv.png" alt="AKR LIVE TV"><div class="season">TRANSMISJE LIVE <span style="color:red">//</span></div></header><main><div class="layout"><div class="video-wrap"><section class="screen" id="screen" aria-label="Odtwarzacz transmisji"><div class="picture" id="picture"><div class="waiting"><img src="./logo-akr-live-tv.png" alt=""><h2>OCZEKUJEMY NA TRANSMISJĘ</h2><p>Film testowy AKR z Facebooka</p><button id="loadVideo">▶ Odtwórz film</button></div></div><button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button></section><div class="controls"><button id="full" aria-label="Pełny ekran">⛶ PEŁNY EKRAN</button><a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">FACEBOOK ↗</a><a class="home-link" href="https://akrwyniki.pl/">⌂ STRONA GŁÓWNA</a></div></div><aside><section class="panel" id="live-results"><div class="heading">WYNIKI LIVE</div><div class="stage" id="nazwa-imprezy"></div><div class="stage" id="status" role="status">Łączenie z systemem wyników…</div><div id="filters" hidden><div class="tv-filters"><label>ODCINEK<select id="wybor-os"><option value="1">OS1</option><option value="2">OS2</option><option value="3">OS3</option><option value="4">OS4</option><option value="5">OS5</option><option value="6">OS6</option></select></label><label>KLASA<select id="klasa"><option value="">GENERALNA</option></select></label></div><div class="tv-modes"><button id="na">WYNIK NA OS</button><button id="po">WYNIK PO OS</button></div><div class="stage" id="tytul"></div></div><div id="blad" role="alert"></div><div class="results" id="tabela"><div class="empty">Ładowanie wyników…</div></div><div class="stage" id="meta"></div><button class="action" id="results" hidden>KLASYFIKACJA GENERALNA ›</button></section><section class="panel" id="tv-announcements"><details><summary>📢 KOMUNIKATY ORGANIZATORA <span id="ann-count"></span></summary><div id="ann-list" aria-live="polite">Oczekiwanie na komunikaty…</div></details></section></aside></div></main><section id="ann-popup" hidden role="region" aria-label="Nowy komunikat organizatora"><strong>📢 KOMUNIKAT ORGANIZATORA</strong><div id="ann-popup-content" aria-live="assertive"></div><button id="ann-read" type="button">PRZECZYTANO</button></section><script>
 // Adres osadzonego odtwarzacza Facebooka uzupełnimy po testach.
 const FACEBOOK_EMBED_URL = 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1706036884425243&show_text=false&autoplay=false&playsinline=true&allowfullscreen=false';
 const screen=document.getElementById('screen'),full=document.getElementById('full');function sync(){const expanded=screen.classList.contains('expanded');full.textContent=expanded?'⛶ ZAMKNIJ':'⛶ PEŁNY EKRAN';full.setAttribute('aria-expanded',String(expanded));}function fallback(){screen.classList.toggle('expanded');document.body.classList.toggle('lock',screen.classList.contains('expanded'));sync();}full.addEventListener('click',fallback);document.getElementById('exit').onclick=fallback;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('expanded'))fallback()});const picture=document.getElementById('picture');const waiting=picture.innerHTML;function bindPlay(){document.getElementById('loadVideo').onclick=()=>{const f=document.createElement('iframe');f.src=FACEBOOK_EMBED_URL;f.title='AKR LIVE TV – Facebook';f.allow="autoplay; fullscreen 'none'; encrypted-media; picture-in-picture";f.allowFullscreen=false;picture.replaceChildren(f);};}bindPlay();
