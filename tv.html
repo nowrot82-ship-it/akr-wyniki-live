@@ -1,89 +1,979 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AKR LIVE TV</title><style>
-*{box-sizing:border-box}body{margin:0;background:#090a0c;color:#fff;font:16px Arial,sans-serif}header{background:#000;border-bottom:3px solid #e00019;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}header img{width:min(72%,520px);display:block}small{color:#aaa}.season{font-weight:bold;font-style:italic;white-space:nowrap}main{max-width:1180px;margin:auto;padding:18px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.screen{position:relative;aspect-ratio:9/16;width:100%;max-width:460px;margin:auto;background:radial-gradient(ellipse at 50% 40%,#303238,#090a0c 75%);border:1px solid #414348;border-radius:12px;overflow:hidden;display:grid;place-items:center}.screen:fullscreen{max-width:none;width:100%;height:100%;border:0;border-radius:0;background:#000}.screen:fullscreen .picture{width:auto;height:100%;max-width:100%;aspect-ratio:9/16}.picture{position:relative;width:100%;height:100%;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#ffffff03 0 2px,transparent 2px 9px)}.status{position:absolute;top:14px;left:14px;background:#a80016;padding:7px 12px;border-radius:4px;font-size:12px;font-weight:bold}.waiting{text-align:center;padding:20px}.waiting img{width:90%;max-width:320px}.waiting h2{font-size:20px;margin:20px 0 8px}.waiting p{color:#aaa;font-size:14px}.controls{position:absolute;bottom:0;left:0;right:0;padding:14px;background:#000b;display:flex;align-items:center;justify-content:space-between;gap:8px}button,a.action{font:inherit;color:white;background:#d00018;border:0;border-radius:5px;padding:12px;cursor:pointer;font-weight:bold;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}.controls button{background:#303238;padding:8px 12px}.panel{background:linear-gradient(145deg,#17191c,#0c0d0f);border:1px solid #414348;border-radius:10px;overflow:hidden;margin-bottom:16px}.heading{padding:15px;border-bottom:1px solid #414348;font-size:22px;font-weight:900;font-style:italic}.heading:before{content:'//';color:#ed001b;margin-right:10px}.stage{padding:12px 15px;color:#ccc;font-size:14px}table{width:100%;border-collapse:separate;border-spacing:0 4px;padding:0 8px;font-size:14px}th{text-align:left;color:#aaa;font-size:11px;padding:6px}td{background:#24262a;padding:12px 6px}td:first-child{border-radius:4px 0 0 4px;font-weight:bold}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}td:last-child{border-radius:0 4px 4px 0;font-weight:bold}tr.leader td{background:#c90018}.action{display:block;width:calc(100% - 24px);margin:12px;text-align:center}.news{display:flex;align-items:center;overflow:hidden;border:1px solid #45464a;border-radius:6px;margin:18px 0;background:#151619}.news strong{background:#d00018;padding:12px;white-space:nowrap;font-style:italic;z-index:1}.ticker{overflow:hidden;flex:1;white-space:nowrap}.ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-100%)}}footer{border-top:1px solid #333;text-align:center;padding:24px;color:#aaa}.partners{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}.partners span{border:1px dashed #555;padding:14px;color:#ddd;font-size:12px}.demo{color:#aaa;font-size:12px;padding:0 14px 12px}iframe{width:100%;height:100%;border:0}.expanded{position:fixed!important;inset:0;z-index:99;width:100%!important;height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;background:#000}.expanded .picture{width:auto;height:100%;max-width:100%;aspect-ratio:9/16}body.lock{overflow:hidden}@media(max-width:700px){main{padding:10px}.layout{grid-template-columns:1fr;gap:12px}header{padding:8px 10px}.season{font-size:11px}.screen{max-width:100%}.heading{font-size:19px}td{padding:10px 4px;font-size:12px}.news{margin:8px 0 16px}}@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:8px}}
-.picture{min-height:0;min-width:0;grid-template: minmax(0,1fr)/minmax(0,1fr);background:#000}.picture iframe{display:block;min-height:0;min-width:0}.screen{grid-template:minmax(0,1fr)/minmax(0,1fr)}.controls{position:static;background:#151619;padding:8px;flex-wrap:wrap}.video-wrap{max-width:460px;margin:auto;width:100%}.controls a{color:#ddd;font-size:12px}.screen:fullscreen .picture,.expanded .picture{width:min(100vw,56.25dvh);height:100%;margin:auto}.screen:fullscreen,.expanded{display:grid;place-items:center}.screen:fullscreen .exit,.expanded .exit{display:block}.exit{display:none;position:absolute;top:8px;right:8px;z-index:5;background:#222d;padding:8px}.status{pointer-events:none}.video-wrap:has(.expanded) .controls{visibility:hidden}@media(max-width:700px){header img{width:min(65%,240px)}.screen{width:min(100%,28.125vh);width:min(100%,28.125svh);max-width:100%;height:auto;aspect-ratio:9/16}.video-wrap{max-width:100%}.controls{justify-content:center}.screen.expanded{width:100%!important}.heading{padding:10px}.stage{padding:8px 12px}} 
-html,body{width:100%;max-width:100%;margin:0}main,.layout,.video-wrap,aside,.panel,.news,.ticker{min-width:0;max-width:100%}.ticker{width:0}.screen{min-width:0}.waiting{width:100%;min-width:0;padding:12px}.waiting h2{font-size:15px}.waiting button{font-size:13px}.picture{position:relative}.picture iframe{position:absolute;inset:0;width:100%;height:100%}.controls{min-width:0}.controls a{overflow-wrap:anywhere}.screen.expanded,.screen:fullscreen{aspect-ratio:auto;height:100dvh}.expanded .picture,.screen:fullscreen .picture{width:min(100vw,56.25dvh);height:100%;max-width:100%}.exit{z-index:10}.player-help{font-size:12px;color:#bbb;text-align:center;padding:8px;line-height:1.4}.player-help a{color:white}.retry{background:#303238;font-size:12px;padding:8px}.waiting img{max-width:220px}
-@media(max-width:700px){.layout{grid-template-columns:minmax(0,1fr)}header{gap:8px}header img{min-width:0;width:60%;max-width:240px}.season{font-size:10px}main{width:100%;padding:8px}.video-wrap{width:100%;min-width:0}.screen{width:min(100%,25.3125vh);width:min(100%,25.3125svh);height:auto;aspect-ratio:9/16}.controls{justify-content:center;gap:6px;padding:6px}.controls button{font-size:12px}.controls small{font-size:11px}table{table-layout:fixed;width:100%;padding:0 4px;font-size:11px}th,td{padding:7px 3px;overflow-wrap:anywhere}td{font-size:11px}th:nth-child(1){width:10%}th:nth-child(2){width:9%}th:nth-child(3){width:43%}th:nth-child(4){width:12%}th:nth-child(5){width:26%}.action{font-size:13px}.heading{font-size:17px}.stage{font-size:12px}.news strong{font-size:12px;padding:9px}.ticker{font-size:12px}footer{padding:12px}.partners span{padding:8px}.panel{margin-bottom:8px}}
-.results{margin-top:14px}.crew{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:14px 2px;border-bottom:1px solid #393939;min-width:0}.position{width:36px;height:42px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#111}.position.gold{background:#e7ba45}.position.silver{background:#c9cdd2}.position.bronze{background:#c58a59}.position.other{background:#fff}.crew-info{min-width:0;overflow-wrap:anywhere}.driver{font-size:15px;font-weight:800;line-height:1.25}.pilot{font-size:13px;line-height:1.3;margin-top:3px}.car{font-size:11px;color:#bdbdbd;line-height:1.3;margin-top:3px}.crew-nr{font-size:10px;color:#aaa;margin-top:4px}.penalty-label{font-size:11px;font-weight:800;color:#ff5b5b;margin-top:5px;overflow-wrap:anywhere;white-space:normal}.crew-time{text-align:right;min-width:91px;white-space:nowrap;font-variant-numeric:tabular-nums}.raw-time{font-size:12px;color:#c9c9c9}.penalty-time{font-size:12px;font-weight:800;color:#ff5b5b}.final-time{font-size:17px;font-weight:900;letter-spacing:-.3px}.result-caption{font-size:9px;color:#aaa;letter-spacing:1px}.time-gap{font-size:10px;color:#bdbdbd;margin-top:4px}.on-route{display:inline-block;color:#86efac;font-size:12px;font-weight:900;letter-spacing:.25px;white-space:nowrap}.cancelled-os{border:1px solid #a63b3b;background:#271313;border-radius:12px;padding:34px 18px;text-align:center;margin-top:12px}.cancelled-os strong{display:block;font-size:clamp(22px,5vw,34px);color:#ff6868;letter-spacing:1px}.cancelled-os span{display:block;margin-top:8px;font-size:13px;color:#ddd}.on-route-note{font-size:9px;color:#aaa;letter-spacing:.6px;margin-top:3px}@media(max-width:390px){.wrap{padding:7px}.panel{padding:10px}.crew{grid-template-columns:34px minmax(0,1fr) auto;gap:7px}.position{width:31px;height:37px}.driver{font-size:13px}.pilot{font-size:12px}.crew-time{min-width:78px}.final-time{font-size:15px}.time-gap{font-size:9px}}
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKR LIVE TV</title>
 
-#live-results [hidden]{display:none!important}.tv-filters,.tv-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:5px 12px}.tv-filters label{font-size:11px;font-weight:bold;min-width:0}.tv-filters select{display:block;width:100%;background:#24262a;color:white;border:1px solid #555;border-radius:5px;padding:8px;margin-top:4px;font-size:14px}.tv-modes button{font-size:12px;background:#303238;padding:9px 3px}.tv-modes button.active{background:#d00018}#live-results .results{padding:0 10px}#live-results .empty{padding:20px;text-align:center;color:#bbb}#blad{color:#ff8585;padding:0 12px;font-size:12px}#nazwa-imprezy{font-weight:bold}#live-results .crew-time{min-width:0}#live-results .on-route{white-space:normal}#live-results .crew{grid-template-columns:34px minmax(0,1fr) minmax(75px,auto)}#live-results .position{width:31px}#live-results .final-time{font-size:15px}
-</style></head><body><header><img src="./logo-akr-live-tv.png" alt="AKR LIVE TV"><div class="season">SEZON 2027 <span style="color:red">//</span></div></header><main><div class="layout"><div class="video-wrap"><section class="screen" id="screen" aria-label="Odtwarzacz transmisji"><div class="picture" id="picture"><div class="waiting"><img src="./logo-akr-live-tv.png" alt=""><h2>OCZEKUJEMY NA TRANSMISJĘ</h2><p>Film testowy AKR z Facebooka</p><button id="loadVideo">▶ Odtwórz film</button></div></div><button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button></section><div class="controls"><small>Facebook · nagranie testowe</small><button id="full" aria-label="Pełny ekran">⛶ Pełny ekran</button><a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">Otwórz na Facebooku ↗</a></div><div class="player-help">Jeśli film się nie wyświetla, <a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">obejrzyj na Facebooku</a> lub <button class="retry" id="resetVideo">wróć do planszy</button>.</div></div><aside><section class="panel" id="live-results"><div class="heading">WYNIKI LIVE</div><div class="stage" id="nazwa-imprezy"></div><div class="stage" id="status" role="status">Łączenie z systemem wyników…</div><div id="filters" hidden><div class="tv-filters"><label>ODCINEK<select id="wybor-os"><option value="1">OS1</option><option value="2">OS2</option><option value="3">OS3</option><option value="4">OS4</option><option value="5">OS5</option><option value="6">OS6</option></select></label><label>KLASA<select id="klasa"><option value="">GENERALNA</option></select></label></div><div class="tv-modes"><button id="na">WYNIK NA OS</button><button id="po">WYNIK PO OS</button></div><div class="stage" id="tytul"></div></div><div id="blad" role="alert"></div><div class="results" id="tabela"><div class="empty">Ładowanie wyników…</div></div><div class="stage" id="meta"></div><button class="action" id="results" hidden>KLASYFIKACJA GENERALNA ›</button></section><div class="news"><strong>AKR NEWS</strong><div class="ticker"><span>AKR LIVE TV — przygotowania do transmisji • Sezon 2027 • Wersja demonstracyjna</span></div></div><footer><b>CKR — CENTRUM KONTROLI RAJDU</b><div class="partners"><span>SPONSOR GŁÓWNY</span><span>PARTNER 1</span><span>PARTNER 2</span></div></footer></aside></div></main><script>
-// Adres osadzonego odtwarzacza Facebooka uzupełnimy po testach.
-const FACEBOOK_EMBED_URL = 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1706036884425243&show_text=false&autoplay=false';
-const screen=document.getElementById('screen'),full=document.getElementById('full');function sync(){full.textContent=(document.fullscreenElement||screen.classList.contains('expanded'))?'⛶ Zamknij':'⛶ Pełny ekran'}function fallback(){screen.classList.toggle('expanded');document.body.classList.toggle('lock',screen.classList.contains('expanded'));sync()}full.addEventListener('click',async()=>{if(screen.classList.contains('expanded'))return fallback();if(document.fullscreenElement){await document.exitFullscreen();return}try{if(!screen.requestFullscreen)throw Error();await screen.requestFullscreen()}catch{fallback()}});document.getElementById('exit').onclick=()=>full.click();document.addEventListener('fullscreenchange',sync);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('expanded'))fallback()});const picture=document.getElementById('picture');const waiting=picture.innerHTML;function bindPlay(){document.getElementById('loadVideo').onclick=()=>{const f=document.createElement('iframe');f.src=FACEBOOK_EMBED_URL;f.title='AKR LIVE TV – Facebook';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;picture.replaceChildren(f);};}bindPlay();document.getElementById('resetVideo').onclick=()=>{picture.innerHTML=waiting;bindPlay();};
-</script><script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090a0c;color:#fff;font:16px Arial,sans-serif}
+header{background:#000;border-bottom:3px solid #e00019;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{width:min(72%,520px);display:block}
+small{color:#aaa}
+.season{font-weight:bold;font-style:italic;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.screen{position:relative;aspect-ratio:9/16;width:100%;max-width:460px;margin:auto;background:radial-gradient(ellipse at 50% 40%,#303238,#090a0c 75%);border:1px solid #414348;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.screen:fullscreen{max-width:none;width:100%;height:100%;border:0;border-radius:0;background:#000}
+.screen:fullscreen .picture{width:auto;height:100%;max-width:100%;aspect-ratio:9/16}
+.picture{position:relative;width:100%;height:100%;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#ffffff03 0 2px,transparent 2px 9px)}
+.status{position:absolute;top:14px;left:14px;background:#a80016;padding:7px 12px;border-radius:4px;font-size:12px;font-weight:bold}
+.waiting{text-align:center;padding:20px}
+.waiting img{width:90%;max-width:320px}
+.waiting h2{font-size:20px;margin:20px 0 8px}
+.waiting p{color:#aaa;font-size:14px}
+.controls{position:absolute;bottom:0;left:0;right:0;padding:14px;background:#000b;display:flex;align-items:center;justify-content:space-between;gap:8px}
+button,a.action{font:inherit;color:white;background:#d00018;border:0;border-radius:5px;padding:12px;cursor:pointer;font-weight:bold;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+.controls button{background:#303238;padding:8px 12px}
+.panel{background:linear-gradient(145deg,#17191c,#0c0d0f);border:1px solid #414348;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.heading{padding:15px;border-bottom:1px solid #414348;font-size:22px;font-weight:900;font-style:italic}
+.heading:before{content:'//';color:#ed001b;margin-right:10px}
+.stage{padding:12px 15px;color:#ccc;font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 4px;padding:0 8px;font-size:14px}
+th{text-align:left;color:#aaa;font-size:11px;padding:6px}
+td{background:#24262a;padding:12px 6px}
+td:first-child{border-radius:4px 0 0 4px;font-weight:bold}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td:last-child{border-radius:0 4px 4px 0;font-weight:bold}
+tr.leader td{background:#c90018}
+.action{display:block;width:calc(100% - 24px);margin:12px;text-align:center}
+.news{display:flex;align-items:center;overflow:hidden;border:1px solid #45464a;border-radius:6px;margin:18px 0;background:#151619}
+.news strong{background:#d00018;padding:12px;white-space:nowrap;font-style:italic;z-index:1}
+.ticker{overflow:hidden;flex:1;white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+footer{border-top:1px solid #333;text-align:center;padding:24px;color:#aaa}
+.partners{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.partners span{border:1px dashed #555;padding:14px;color:#ddd;font-size:12px}
+.demo{color:#aaa;font-size:12px;padding:0 14px 12px}
+iframe{width:100%;height:100%;border:0}
+.expanded{position:fixed!important;inset:0;z-index:99;width:100%!important;height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;background:#000}
+.expanded .picture{width:auto;height:100%;max-width:100%;aspect-ratio:9/16}
+body.lock{overflow:hidden}
 
-const selectedEvent='live',isDobrocinArchive=()=>false;
+@media(max-width:700px){
+main{padding:10px}
+.layout{grid-template-columns:1fr;gap:12px}
+header{padding:8px 10px}
+.season{font-size:11px}
+.screen{max-width:100%}
+.heading{font-size:19px}
+td{padding:10px 4px;font-size:12px}
+.news{margin:8px 0 16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+.ticker span{animation:none;padding-left:8px}
+}
+
+.picture{min-height:0;min-width:0;grid-template:minmax(0,1fr)/minmax(0,1fr);background:#000}
+.picture iframe{display:block;min-height:0;min-width:0}
+.screen{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.controls{position:static;background:#151619;padding:8px;flex-wrap:wrap}
+.video-wrap{max-width:460px;margin:auto;width:100%}
+.controls a{color:#ddd;font-size:12px}
+.screen:fullscreen .picture,.expanded .picture{width:min(100vw,56.25dvh);height:100%;margin:auto}
+.screen:fullscreen,.expanded{display:grid;place-items:center}
+.screen:fullscreen .exit,.expanded .exit{display:block}
+.exit{display:none;position:absolute;top:8px;right:8px;z-index:5;background:#222d;padding:8px}
+.status{pointer-events:none}
+.video-wrap:has(.expanded) .controls{visibility:hidden}
+
+@media(max-width:700px){
+header img{width:min(65%,240px)}
+.screen{width:min(100%,28.125vh);width:min(100%,28.125svh);max-width:100%;height:auto;aspect-ratio:9/16}
+.video-wrap{max-width:100%}
+.controls{justify-content:center}
+.screen.expanded{width:100%!important}
+.heading{padding:10px}
+.stage{padding:8px 12px}
+}
+
+html,body{width:100%;max-width:100%;margin:0}
+main,.layout,.video-wrap,aside,.panel,.news,.ticker{min-width:0;max-width:100%}
+.ticker{width:0}
+.screen{min-width:0}
+.waiting{width:100%;min-width:0;padding:12px}
+.waiting h2{font-size:15px}
+.waiting button{font-size:13px}
+.picture{position:relative}
+.picture iframe{position:absolute;inset:0;width:100%;height:100%}
+.controls{min-width:0}
+.controls a{overflow-wrap:anywhere}
+.screen.expanded,.screen:fullscreen{aspect-ratio:auto;height:100dvh}
+.expanded .picture,.screen:fullscreen .picture{width:min(100vw,56.25dvh);height:100%;max-width:100%}
+.exit{z-index:10}
+.player-help{font-size:12px;color:#bbb;text-align:center;padding:8px;line-height:1.4}
+.player-help a{color:white}
+.retry{background:#303238;font-size:12px;padding:8px}
+.waiting img{max-width:220px}
+
+@media(max-width:700px){
+.layout{grid-template-columns:minmax(0,1fr)}
+header{gap:8px}
+header img{min-width:0;width:60%;max-width:240px}
+.season{font-size:10px}
+main{width:100%;padding:8px}
+.video-wrap{width:100%;min-width:0}
+.screen{width:min(100%,25.3125vh);width:min(100%,25.3125svh);height:auto;aspect-ratio:9/16}
+.controls{justify-content:center;gap:6px;padding:6px}
+.controls button{font-size:12px}
+.controls small{font-size:11px}
+table{table-layout:fixed;width:100%;padding:0 4px;font-size:11px}
+th,td{padding:7px 3px;overflow-wrap:anywhere}
+td{font-size:11px}
+th:nth-child(1){width:10%}
+th:nth-child(2){width:9%}
+th:nth-child(3){width:43%}
+th:nth-child(4){width:12%}
+th:nth-child(5){width:26%}
+.action{font-size:13px}
+.heading{font-size:17px}
+.stage{font-size:12px}
+.news strong{font-size:12px;padding:9px}
+.ticker{font-size:12px}
+footer{padding:12px}
+.partners span{padding:8px}
+.panel{margin-bottom:8px}
+}
+
+/* WYNIKI LIVE */
+
+.results{margin-top:14px}
+.crew{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:14px 2px;border-bottom:1px solid #393939;min-width:0}
+.position{width:36px;height:42px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#111}
+.position.gold{background:#e7ba45}
+.position.silver{background:#c9cdd2}
+.position.bronze{background:#c58a59}
+.position.other{background:#fff}
+.crew-info{min-width:0;overflow-wrap:anywhere}
+.driver{font-size:15px;font-weight:800;line-height:1.25}
+.pilot{font-size:13px;line-height:1.3;margin-top:3px}
+.car{font-size:11px;color:#bdbdbd;line-height:1.3;margin-top:3px}
+.crew-nr{font-size:10px;color:#aaa;margin-top:4px}
+.penalty-label{font-size:11px;font-weight:800;color:#ff5b5b;margin-top:5px;overflow-wrap:anywhere;white-space:normal}
+.crew-time{text-align:right;min-width:91px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.raw-time{font-size:12px;color:#c9c9c9}
+.penalty-time{font-size:12px;font-weight:800;color:#ff5b5b}
+.final-time{font-size:17px;font-weight:900;letter-spacing:-.3px}
+.result-caption{font-size:9px;color:#aaa;letter-spacing:1px}
+.time-gap{font-size:10px;color:#bdbdbd;margin-top:4px}
+.on-route{display:inline-block;color:#86efac;font-size:12px;font-weight:900;letter-spacing:.25px;white-space:nowrap}
+.cancelled-os{border:1px solid #a63b3b;background:#271313;border-radius:12px;padding:34px 18px;text-align:center;margin-top:12px}
+.cancelled-os strong{display:block;font-size:clamp(22px,5vw,34px);color:#ff6868;letter-spacing:1px}
+.cancelled-os span{display:block;margin-top:8px;font-size:13px;color:#ddd}
+.on-route-note{font-size:9px;color:#aaa;letter-spacing:.6px;margin-top:3px}
+
+@media(max-width:390px){
+.wrap{padding:7px}
+.panel{padding:10px}
+.crew{grid-template-columns:34px minmax(0,1fr) auto;gap:7px}
+.position{width:31px;height:37px}
+.driver{font-size:13px}
+.pilot{font-size:12px}
+.crew-time{min-width:78px}
+.final-time{font-size:15px}
+.time-gap{font-size:9px}
+}
+
+#live-results [hidden]{display:none!important}
+.tv-filters,.tv-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:5px 12px}
+.tv-filters label{font-size:11px;font-weight:bold;min-width:0}
+.tv-filters select{display:block;width:100%;background:#24262a;color:white;border:1px solid #555;border-radius:5px;padding:8px;margin-top:4px;font-size:14px}
+.tv-modes button{font-size:12px;background:#303238;padding:9px 3px}
+.tv-modes button.active{background:#d00018}
+#live-results .results{padding:0 10px}
+#live-results .empty{padding:20px;text-align:center;color:#bbb}
+#blad{color:#ff8585;padding:0 12px;font-size:12px}
+#nazwa-imprezy{font-weight:bold}
+#live-results .crew-time{min-width:0}
+#live-results .on-route{white-space:normal}
+#live-results .crew{grid-template-columns:34px minmax(0,1fr) minmax(75px,auto)}
+#live-results .position{width:31px}
+#live-results .final-time{font-size:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="./logo-akr-live-tv.png" alt="AKR LIVE TV">
+<div class="season">
+TRANSMISJE LIVE <span style="color:red">//</span>
+</div>
+</header>
+
+<main>
+<div class="layout">
+
+<div class="video-wrap">
+
+<section class="screen" id="screen" aria-label="Odtwarzacz transmisji">
+
+<div class="picture" id="picture">
+
+<div class="waiting">
+<img src="./logo-akr-live-tv.png" alt="">
+<h2>OCZEKUJEMY NA TRANSMISJĘ</h2>
+<p>Film testowy AKR z Facebooka</p>
+<button id="loadVideo">▶ Odtwórz film</button>
+</div>
+
+</div>
+
+<button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button>
+
+</section>
+
+<div class="controls">
+<small>Facebook · nagranie testowe</small>
+<button id="full" aria-label="Pełny ekran">⛶ Pełny ekran</button>
+
+<a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">
+Otwórz na Facebooku ↗
+</a>
+</div>
+
+<div class="player-help">
+Jeśli film się nie wyświetla,
+<a href="https://www.facebook.com/reel/1706036884425243" target="_blank" rel="noopener">obejrzyj na Facebooku</a>
+lub
+<button class="retry" id="resetVideo">wróć do planszy</button>.
+</div>
+
+</div>
+
+<aside>
+
+<section class="panel" id="live-results">
+
+<div class="heading">WYNIKI LIVE</div>
+
+<div class="stage" id="nazwa-imprezy"></div>
+
+<div class="stage" id="status" role="status">
+Łączenie z systemem wyników…
+</div>
+
+<div id="filters" hidden>
+
+<div class="tv-filters">
+
+<label>
+ODCINEK
+<select id="wybor-os">
+<option value="1">OS1</option>
+<option value="2">OS2</option>
+<option value="3">OS3</option>
+<option value="4">OS4</option>
+<option value="5">OS5</option>
+<option value="6">OS6</option>
+</select>
+</label>
+
+<label>
+KLASA
+<select id="klasa">
+<option value="">GENERALNA</option>
+</select>
+</label>
+
+</div>
+
+<div class="tv-modes">
+<button id="na">WYNIK NA OS</button>
+<button id="po">WYNIK PO OS</button>
+</div>
+
+<div class="stage" id="tytul"></div>
+
+</div>
+
+<div id="blad" role="alert"></div>
+
+<div class="results" id="tabela">
+<div class="empty">Ładowanie wyników…</div>
+</div>
+
+<div class="stage" id="meta"></div>
+
+<button class="action" id="results" hidden>
+KLASYFIKACJA GENERALNA ›
+</button>
+
+</section>
+
+<div class="news">
+<strong>AKR NEWS</strong>
+<div class="ticker">
+<span>AKR LIVE TV — przygotowania do transmisji • Wersja demonstracyjna</span>
+</div>
+</div>
+
+<footer>
+<b>CKR — CENTRUM KONTROLI RAJDU</b>
+</footer>
+
+</aside>
+
+</div>
+</main>
+
+<script>
+
+/* ODTWARZACZ FACEBOOK */
+
+const FACEBOOK_EMBED_URL =
+'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1706036884425243&show_text=false&autoplay=false&playsinline=true&allowfullscreen=false';
+
+const screen=document.getElementById('screen');
+const full=document.getElementById('full');
+
+function sync(){
+full.textContent=
+(document.fullscreenElement||screen.classList.contains('expanded'))
+?'⛶ Zamknij'
+:'⛶ Pełny ekran';
+}
+
+function fallback(){
+screen.classList.toggle('expanded');
+document.body.classList.toggle(
+'lock',
+screen.classList.contains('expanded')
+);
+sync();
+}
+
+full.addEventListener('click',async()=>{
+if(screen.classList.contains('expanded'))return fallback();
+
+if(document.fullscreenElement){
+await document.exitFullscreen();
+return;
+}
+
+try{
+if(!screen.requestFullscreen)throw Error();
+await screen.requestFullscreen();
+}catch{
+fallback();
+}
+});
+
+document.getElementById('exit').onclick=()=>full.click();
+
+document.addEventListener('fullscreenchange',sync);
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'&&screen.classList.contains('expanded')){
+fallback();
+}
+});
+
+const picture=document.getElementById('picture');
+const waiting=picture.innerHTML;
+
+function bindPlay(){
+
+document.getElementById('loadVideo').onclick=()=>{
+
+const f=document.createElement('iframe');
+
+f.src=FACEBOOK_EMBED_URL;
+f.title='AKR LIVE TV – Facebook';
+f.allow="autoplay; fullscreen 'none'; encrypted-media; picture-in-picture";
+f.allowFullscreen=false;
+
+picture.replaceChildren(f);
+
+};
+
+}
+
+bindPlay();
+
+document.getElementById('resetVideo').onclick=()=>{
+picture.innerHTML=waiting;
+bindPlay();
+};
+
+</script>
+
+<script>
+
+/* AKR WYNIKI LIVE — WYŁĄCZNIE ODCZYT */
+
+const selectedEvent='live';
+const isDobrocinArchive=()=>false;
+
 let data=null,os=1,mode='po',busy=false,seq=0;
+
 const API='https://script.google.com/macros/s/AKfycbwtcbpTmcDbpIlW7YtfmmWJXyyg1Tgp9M-LS5CepIfh4vtdoHHicTK3MdOQQkjs9Jxb/exec';
+
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function secs(v){const s=String(v??'').trim().replace(/\s/g,'');if(!s)return null;const p=s.replace(',','.').split(':');if(p.length<2||p.length>3)return null;const n=p.map(Number);if(n.some(x=>!Number.isFinite(x)||x<0))return null;return p.length===2?n[0]*60+n[1]:n[0]*3600+n[1]*60+n[2]}
-function fmt(n){if(n===null||!Number.isFinite(n))return '—';let cent=Math.round(n*100);const h=Math.floor(cent/360000);cent%=360000;const m=Math.floor(cent/6000);cent%=6000;const s=Math.floor(cent/100),c=cent%100;const z=x=>String(x).padStart(2,'0');return h?`${z(h)}:${z(m)}:${z(s)},${z(c)}`:`${z(m)}:${z(s)},${z(c)}`}
-function penaltySecs(v){const s=String(v??'').trim().replace(/\s/g,'').replace(/^\+/,'').replace(',','.');if(!s)return 0;if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);return secs(s)}
-function parseRow(z){const w=Array.isArray(z.wyniki)?z.wyniki:[];const times=[];for(let i=0;i<6;i++){const b=i*3;const rawText=String(w[b]??'').trim().toUpperCase(),totalText=String(w[b+2]??'').trim().toUpperCase();times.push({raw:secs(w[b]),pen:penaltySecs(w[b+1]),total:secs(w[b+2]),cancelled:rawText==='ODWOŁANY'||totalText==='ODWOŁANY',onRoute:rawText==='TRWA'||totalText==='TRWA'});}return times}
+
+const esc=s=>String(s??'').replace(
+/[&<>"']/g,
+c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c])
+);
+
+function secs(v){
+
+const s=String(v??'').trim().replace(/\s/g,'');
+
+if(!s)return null;
+
+const p=s.replace(',','.').split(':');
+
+if(p.length<2||p.length>3)return null;
+
+const n=p.map(Number);
+
+if(n.some(x=>!Number.isFinite(x)||x<0))return null;
+
+return p.length===2
+?n[0]*60+n[1]
+:n[0]*3600+n[1]*60+n[2];
+
+}
+
+function fmt(n){
+
+if(n===null||!Number.isFinite(n))return '—';
+
+let cent=Math.round(n*100);
+
+const h=Math.floor(cent/360000);
+cent%=360000;
+
+const m=Math.floor(cent/6000);
+cent%=6000;
+
+const s=Math.floor(cent/100);
+const c=cent%100;
+
+const z=x=>String(x).padStart(2,'0');
+
+return h
+?`${z(h)}:${z(m)}:${z(s)},${z(c)}`
+:`${z(m)}:${z(s)},${z(c)}`;
+
+}
+
+function penaltySecs(v){
+
+const s=String(v??'').trim()
+.replace(/\s/g,'')
+.replace(/^\+/,'')
+.replace(',','.');
+
+if(!s)return 0;
+
+if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);
+
+return secs(s);
+
+}
+
+function parseRow(z){
+
+const w=Array.isArray(z.wyniki)?z.wyniki:[];
+const times=[];
+
+for(let i=0;i<6;i++){
+
+const b=i*3;
+
+const rawText=String(w[b]??'').trim().toUpperCase();
+const totalText=String(w[b+2]??'').trim().toUpperCase();
+
+times.push({
+raw:secs(w[b]),
+pen:penaltySecs(w[b+1]),
+total:secs(w[b+2]),
+cancelled:rawText==='ODWOŁANY'||totalText==='ODWOŁANY',
+onRoute:rawText==='TRWA'||totalText==='TRWA'
+});
+
+}
+
+return times;
+
+}
+
 function effectivePenalties(z){
-  const t=parseRow(z);
-  const limitSet=new Set((Array.isArray(z.limity)?z.limity:[]).map(v=>String(v).trim().toUpperCase()));
-  const out=[];
-  for(let i=0;i<(mode==='na'?os:os);i++){
-    if(mode==='na'&&i!==os-1)continue;
-    const x=t[i];
-    if(x.cancelled||x.total===null||limitSet.has('OS'+(i+1)))continue;
-    if(x.pen!==null&&x.pen>0)out.push({os:i+1,seconds:x.pen});
-  }
-  return out;
+
+const t=parseRow(z);
+
+const limitSet=new Set(
+(Array.isArray(z.limity)?z.limity:[])
+.map(v=>String(v).trim().toUpperCase())
+);
+
+const out=[];
+
+for(let i=0;i<(mode==='na'?os:os);i++){
+
+if(mode==='na'&&i!==os-1)continue;
+
+const x=t[i];
+
+if(x.cancelled||x.total===null||limitSet.has('OS'+(i+1)))continue;
+
+if(x.pen!==null&&x.pen>0){
+out.push({os:i+1,seconds:x.pen});
 }
+
+}
+
+return out;
+
+}
+
 function selectedPenalty(z){
-  if(selectedTime(z)===null)return null;
-  return effectivePenalties(z).reduce((sum,x)=>sum+x.seconds,0);
+
+if(selectedTime(z)===null)return null;
+
+return effectivePenalties(z)
+.reduce((sum,x)=>sum+x.seconds,0);
+
 }
+
 function penaltyLabel(z){
-  if(z.czas===null)return [];
-  const penalties=effectivePenalties(z);
-  const limits=selectedLimits(z);
-  const total=penalties.reduce((sum,x)=>sum+x.seconds,0);
-  const amount=Number(total.toFixed(2)).toLocaleString('pl-PL',{maximumFractionDigits:2});
-  const osList=items=>items.map((x,i)=>(i===0?'OS':'')+x).join(', ');
-  const lines=[];
-  if(total>0)lines.push('KARA '+amount+' s ('+osList(penalties.map(x=>x.os))+')');
-  if(limits.length)lines.push('LIMIT ('+osList(limits.map(x=>Number(x.slice(2))))+')');
-  return lines;
+
+if(z.czas===null)return [];
+
+const penalties=effectivePenalties(z);
+const limits=selectedLimits(z);
+
+const total=penalties.reduce((sum,x)=>sum+x.seconds,0);
+
+const amount=Number(total.toFixed(2))
+.toLocaleString('pl-PL',{maximumFractionDigits:2});
+
+const osList=items=>items
+.map((x,i)=>(i===0?'OS':'')+x)
+.join(', ');
+
+const lines=[];
+
+if(total>0){
+lines.push(
+'KARA '+amount+' s ('+
+osList(penalties.map(x=>x.os))+')'
+);
 }
-function selectedTime(z){if(isDobrocinArchive()&&z.dbcDnfOs&&os>=z.dbcDnfOs)return null;const t=parseRow(z);if(mode==='na')return t[os-1].cancelled?null:t[os-1].total;let sum=0,completed=0;for(let i=0;i<os;i++){if(t[i].cancelled)continue;if(t[i].total===null)return null;completed++;sum+=t[i].total}return completed?sum:null}
-function selectedOnRoute(z){if(isDobrocinArchive())return false;const t=parseRow(z);if(mode==='na')return !t[os-1].cancelled&&t[os-1].onRoute&&t[os-1].total===null;for(let i=0;i<os-1;i++){if(!t[i].cancelled&&t[i].total===null)return false}return !t[os-1].cancelled&&t[os-1].onRoute&&t[os-1].total===null}
+
+if(limits.length){
+lines.push(
+'LIMIT ('+
+osList(limits.map(x=>Number(x.slice(2))))+')'
+);
+}
+
+return lines;
+
+}
+
+function selectedTime(z){
+
+if(isDobrocinArchive()&&z.dbcDnfOs&&os>=z.dbcDnfOs){
+return null;
+}
+
+const t=parseRow(z);
+
+if(mode==='na'){
+return t[os-1].cancelled?null:t[os-1].total;
+}
+
+let sum=0,completed=0;
+
+for(let i=0;i<os;i++){
+
+if(t[i].cancelled)continue;
+
+if(t[i].total===null)return null;
+
+completed++;
+sum+=t[i].total;
+
+}
+
+return completed?sum:null;
+
+}
+
+function selectedOnRoute(z){
+
+if(isDobrocinArchive())return false;
+
+const t=parseRow(z);
+
+if(mode==='na'){
+return !t[os-1].cancelled&&
+t[os-1].onRoute&&
+t[os-1].total===null;
+}
+
+for(let i=0;i<os-1;i++){
+
+if(!t[i].cancelled&&t[i].total===null)return false;
+
+}
+
+return !t[os-1].cancelled&&
+t[os-1].onRoute&&
+t[os-1].total===null;
+
+}
+
 function selectedLimits(z){
-  const declared=Array.isArray(z.limity)?z.limity:[];
-  const times=parseRow(z);
-  return declared.filter((name,i,all)=>{
-    const match=/^OS([1-6])$/.exec(String(name).trim().toUpperCase());
-    if(!match)return false;
-    const idx=Number(match[1])-1;
-    if(idx>=os||times[idx].cancelled||times[idx].total===null)return false;
-    if(mode==='na'&&idx!==os-1)return false;
-    return all.indexOf(name)===i;
-  }).map(name=>String(name).trim().toUpperCase());
+
+const declared=Array.isArray(z.limity)?z.limity:[];
+const times=parseRow(z);
+
+return declared.filter((name,i,all)=>{
+
+const match=/^OS([1-6])$/.exec(
+String(name).trim().toUpperCase()
+);
+
+if(!match)return false;
+
+const idx=Number(match[1])-1;
+
+if(idx>=os||times[idx].cancelled||times[idx].total===null){
+return false;
 }
-function cancelledSelectedOS(rows){return rows.length>0&&rows.every(z=>parseRow(z)[os-1].cancelled)}
-function render(){$('wybor-os').value=String(os);['na','po'].forEach(x=>{$(x).classList.toggle('active',mode===x);$(x).setAttribute('aria-pressed',String(mode===x))});$('tytul').textContent=(mode==='na'?'WYNIK NA ':'WYNIK PO ')+`OS${os}`;if(!data)return;const k=$('klasa').value;if(mode==='na'&&cancelledSelectedOS(data.zalogi)){$('tabela').innerHTML=`<div class="cancelled-os"><strong>OS${os} — ODWOŁANY</strong><span>Odcinek specjalny został odwołany. Wyniki pozostałych odcinków są dostępne.</span></div>`;$('meta').textContent='Odcinek odwołany • '+(selectedEvent==='live'?'odświeżanie 30 s':'wyniki archiwalne');return}let a=data.zalogi.filter(z=>(!k||z.klasa===k||(k==='JUNIOR'&&Array.isArray(z.klasyDodatkowe)&&z.klasyDodatkowe.includes('JUNIOR')))).map(z=>({...z,czas:selectedTime(z),kara:selectedPenalty(z),naTrasie:selectedOnRoute(z)}));a.sort((x,y)=>(x.czas===null?Infinity:x.czas)-(y.czas===null?Infinity:y.czas)||Number(x.nr)-Number(y.nr));const leader=a.find(x=>x.czas!==null)?.czas??null;let pos=0,prev=null,place=0;const html=a.map(z=>{if(z.czas!==null){pos++;if(prev===null||Math.abs(prev-z.czas)>.00001)place=pos;prev=z.czas}const dbcRetired=isDobrocinArchive()&&z.dbcDnfOs&&os>=z.dbcDnfOs;const rank=z.czas===null?(dbcRetired?'DNF':'—'):place;const diff=z.czas===null||leader===null?'':z.czas===leader?'':('STRATA +'+fmt(z.czas-leader));const medal=rank===1?'gold':rank===2?'silver':rank===3?'bronze':'other';const limits=z.czas!==null?selectedLimits(z):[];const hasPenalty=z.czas!==null&&z.kara>0;const labels=penaltyLabel(z);const raw=hasPenalty?fmt(z.czas-z.kara):'';const showBreakdown=hasPenalty;return `<article class="crew"><div class="position ${medal}">${rank}</div><div class="crew-info"><div class="driver">${esc(z.kierowca)}</div><div class="pilot">${esc(z.pilot)}</div><div class="car">${esc(z.samochod)}</div><div class="crew-nr">NR ${esc(z.nr)}</div>${labels.map(label=>`<div class="penalty-label">${esc(label)}</div>`).join('')}</div><div class="crew-time">${showBreakdown?`<div class="raw-time">${raw}</div><div class="penalty-time">+${fmt(z.kara)}</div>`:''}<div class="final-time">${dbcRetired?'DNF':z.czas===null&&z.naTrasie?'<span class="on-route">🏎️ NA TRASIE</span>':fmt(z.czas)}</div><div class="result-caption">${dbcRetired?'STATUS':z.czas===null&&z.naTrasie?'STATUS':'WYNIK'}</div>${diff?`<div class="time-gap">${diff}</div>`:''}</div></article>`}).join('');$('tabela').innerHTML=html||'<div class="empty">Brak załóg dla wybranych filtrów</div>';$('meta').textContent=`${a.length} załóg • ${selectedEvent==='live'?'odświeżanie 30 s':'wyniki archiwalne'}`}
+
+if(mode==='na'&&idx!==os-1)return false;
+
+return all.indexOf(name)===i;
+
+}).map(name=>String(name).trim().toUpperCase());
+
+}
+
+function cancelledSelectedOS(rows){
+
+return rows.length>0&&
+rows.every(z=>parseRow(z)[os-1].cancelled);
+
+}
+
+function render(){
+
+$('wybor-os').value=String(os);
+
+['na','po'].forEach(x=>{
+
+$(x).classList.toggle('active',mode===x);
+$(x).setAttribute('aria-pressed',String(mode===x));
+
+});
+
+$('tytul').textContent=
+(mode==='na'?'WYNIK NA ':'WYNIK PO ')+`OS${os}`;
+
+if(!data)return;
+
+const k=$('klasa').value;
+
+if(mode==='na'&&cancelledSelectedOS(data.zalogi)){
+
+$('tabela').innerHTML=`
+<div class="cancelled-os">
+<strong>OS${os} — ODWOŁANY</strong>
+<span>Odcinek specjalny został odwołany. Wyniki pozostałych odcinków są dostępne.</span>
+</div>`;
+
+$('meta').textContent=
+'Odcinek odwołany • '+
+(selectedEvent==='live'?'odświeżanie 30 s':'wyniki archiwalne');
+
+return;
+
+}
+
+let a=data.zalogi.filter(z=>(
+!k||
+z.klasa===k||
+(k==='JUNIOR'&&
+Array.isArray(z.klasyDodatkowe)&&
+z.klasyDodatkowe.includes('JUNIOR'))
+)).map(z=>({
+...z,
+czas:selectedTime(z),
+kara:selectedPenalty(z),
+naTrasie:selectedOnRoute(z)
+}));
+
+a.sort((x,y)=>
+(x.czas===null?Infinity:x.czas)-
+(y.czas===null?Infinity:y.czas)||
+Number(x.nr)-Number(y.nr)
+);
+
+const leader=a.find(x=>x.czas!==null)?.czas??null;
+
+let pos=0,prev=null,place=0;
+
+const html=a.map(z=>{
+
+if(z.czas!==null){
+
+pos++;
+
+if(prev===null||Math.abs(prev-z.czas)>.00001){
+place=pos;
+}
+
+prev=z.czas;
+
+}
+
+const dbcRetired=
+isDobrocinArchive()&&z.dbcDnfOs&&os>=z.dbcDnfOs;
+
+const rank=z.czas===null
+?(dbcRetired?'DNF':'—')
+:place;
+
+const diff=z.czas===null||leader===null
+?''
+:z.czas===leader
+?''
+:('STRATA +'+fmt(z.czas-leader));
+
+const medal=
+rank===1?'gold':
+rank===2?'silver':
+rank===3?'bronze':'other';
+
+const limits=z.czas!==null?selectedLimits(z):[];
+
+const hasPenalty=z.czas!==null&&z.kara>0;
+
+const labels=penaltyLabel(z);
+
+const raw=hasPenalty?fmt(z.czas-z.kara):'';
+
+const showBreakdown=hasPenalty;
+
+return `
+<article class="crew">
+
+<div class="position ${medal}">${rank}</div>
+
+<div class="crew-info">
+
+<div class="driver">${esc(z.kierowca)}</div>
+
+<div class="pilot">${esc(z.pilot)}</div>
+
+<div class="car">${esc(z.samochod)}</div>
+
+<div class="crew-nr">NR ${esc(z.nr)}</div>
+
+${labels.map(label=>
+`<div class="penalty-label">${esc(label)}</div>`
+).join('')}
+
+</div>
+
+<div class="crew-time">
+
+${showBreakdown?
+`<div class="raw-time">${raw}</div>
+<div class="penalty-time">+${fmt(z.kara)}</div>`
+:''}
+
+<div class="final-time">
+${dbcRetired?'DNF':
+z.czas===null&&z.naTrasie
+?'<span class="on-route">🏎️ NA TRASIE</span>'
+:fmt(z.czas)}
+</div>
+
+<div class="result-caption">
+${dbcRetired?'STATUS':
+z.czas===null&&z.naTrasie?'STATUS':'WYNIK'}
+</div>
+
+${diff?`<div class="time-gap">${diff}</div>`:''}
+
+</div>
+
+</article>`;
+
+}).join('');
+
+$('tabela').innerHTML=
+html||'<div class="empty">Brak załóg dla wybranych filtrów</div>';
+
+$('meta').textContent=
+`${a.length} załóg • ${selectedEvent==='live'?'odświeżanie 30 s':'wyniki archiwalne'}`;
+
+}
+
+/* AUTOMATYCZNE POBIERANIE WYNIKÓW */
 
 function load(){
- if(busy)return;busy=true;
- const cb='AKRTV_'+(++seq)+'_'+Date.now(),script=document.createElement('script');let done=false;
- const timer=setTimeout(()=>finish(new Error('timeout')),15000);
- function finish(err,payload){
-  if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();busy=false;
-  try{
-   if(err||!payload?.ok||!Array.isArray(payload.zalogi))throw Error('API');
-   $('blad').textContent='';
-   $('nazwa-imprezy').textContent=payload.nazwa_imprezy||payload.ustawienia_rajdu?.nazwa||'';
-   if(payload.ustawienia_rajdu?.wyniki_live!==true){data=null;$('filters').hidden=true;$('results').hidden=true;$('meta').textContent='';$('tabela').innerHTML='<div class="empty">Wyniki pojawią się po uruchomieniu LIVE przez organizatora.</div>';$('status').textContent='WYNIKI LIVE JESZCZE NIEDOSTĘPNE';return;}
-   data=payload;const old=$('klasa').value;
-   const classes=[...new Set(data.zalogi.flatMap(z=>[String(z.klasa||'').trim(),...(Array.isArray(z.klasyDodatkowe)?z.klasyDodatkowe:[])].filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'pl',{numeric:true}));
-   $('klasa').innerHTML='<option value="">GENERALNA</option>'+classes.map(k=>`<option value="${esc(k)}">${esc(k==='JUNIOR'?'JUNIOR':'KLASA '+k)}</option>`).join('');$('klasa').value=classes.includes(old)?old:'';
-   $('filters').hidden=false;$('results').hidden=false;render();$('status').textContent='LIVE • '+new Date().toLocaleTimeString('pl-PL');
-  }catch(e){$('status').textContent='Brak połączenia • ponawiam za 30 s';$('blad').textContent=data?'Ostatnie pobrane wyniki – mogą być nieaktualne.':'Nie udało się pobrać wyników.';if(!data)$('tabela').textContent='Oczekiwanie na dane…';}
- }
- window[cb]=p=>finish(null,p);script.onerror=()=>finish(Error('network'));script.src=API+'?callback='+encodeURIComponent(cb)+'&t='+Date.now();document.head.appendChild(script);
+
+if(busy)return;
+
+busy=true;
+
+const cb='AKRTV_'+(++seq)+'_'+Date.now();
+
+const script=document.createElement('script');
+
+let done=false;
+
+const timer=setTimeout(
+()=>finish(new Error('timeout')),
+15000
+);
+
+function finish(err,payload){
+
+if(done)return;
+
+done=true;
+
+clearTimeout(timer);
+
+delete window[cb];
+
+script.remove();
+
+busy=false;
+
+try{
+
+if(err||!payload?.ok||!Array.isArray(payload.zalogi)){
+throw Error('API');
 }
-$('wybor-os').onchange=()=>{os=Number($('wybor-os').value);render()};$('na').onclick=()=>{mode='na';render()};$('po').onclick=()=>{mode='po';render()};$('klasa').onchange=render;$('results').onclick=()=>{$('klasa').value='';mode='po';render()};load();setInterval(load,30000);
-</script></body></html>
+
+$('blad').textContent='';
+
+$('nazwa-imprezy').textContent=
+payload.nazwa_imprezy||
+payload.ustawienia_rajdu?.nazwa||
+'';
+
+if(payload.ustawienia_rajdu?.wyniki_live!==true){
+
+data=null;
+
+$('filters').hidden=true;
+$('results').hidden=true;
+
+$('meta').textContent='';
+
+$('tabela').innerHTML=
+'<div class="empty">Wyniki pojawią się po uruchomieniu LIVE przez organizatora.</div>';
+
+$('status').textContent='WYNIKI LIVE JESZCZE NIEDOSTĘPNE';
+
+return;
+
+}
+
+data=payload;
+
+const old=$('klasa').value;
+
+const classes=[...new Set(
+data.zalogi.flatMap(z=>[
+String(z.klasa||'').trim(),
+...(Array.isArray(z.klasyDodatkowe)?z.klasyDodatkowe:[])
+].filter(Boolean))
+)].sort((a,b)=>a.localeCompare(b,'pl',{numeric:true}));
+
+$('klasa').innerHTML=
+'<option value="">GENERALNA</option>'+
+classes.map(k=>
+`<option value="${esc(k)}">${esc(k==='JUNIOR'?'JUNIOR':'KLASA '+k)}</option>`
+).join('');
+
+$('klasa').value=classes.includes(old)?old:'';
+
+$('filters').hidden=false;
+$('results').hidden=false;
+
+render();
+
+$('status').textContent=
+'LIVE • '+new Date().toLocaleTimeString('pl-PL');
+
+}catch(e){
+
+$('status').textContent=
+'Brak połączenia • ponawiam za 30 s';
+
+$('blad').textContent=
+data
+?'Ostatnie pobrane wyniki – mogą być nieaktualne.'
+:'Nie udało się pobrać wyników.';
+
+if(!data){
+$('tabela').textContent='Oczekiwanie na dane…';
+}
+
+}
+
+}
+
+window[cb]=p=>finish(null,p);
+
+script.onerror=()=>finish(Error('network'));
+
+script.src=
+API+'?callback='+encodeURIComponent(cb)+'&t='+Date.now();
+
+document.head.appendChild(script);
+
+}
+
+$('wybor-os').onchange=()=>{
+os=Number($('wybor-os').value);
+render();
+};
+
+$('na').onclick=()=>{
+mode='na';
+render();
+};
+
+$('po').onclick=()=>{
+mode='po';
+render();
+};
+
+$('klasa').onchange=render;
+
+$('results').onclick=()=>{
+$('klasa').value='';
+mode='po';
+render();
+};
+
+load();
+
+setInterval(load,30000);
+
+</script>
+
+</body>
+</html>
