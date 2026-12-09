@@ -73,10 +73,43 @@ aside{flex:1 1 0;min-height:0}
  header img{max-height:38px}
  .screen:not(.expanded):not(:fullscreen){width:min(100%,calc(max(60px,100dvh - 145px)*16/9))}
 }
-</style></head><body><header><img src="./logo-akr-live-tv.png" alt="AKR LIVE TV"><div class="season">TRANSMISJE LIVE <span style="color:red">//</span></div></header><main><div class="layout"><div class="video-wrap"><section class="screen" id="screen" aria-label="Odtwarzacz transmisji"><div class="picture" id="picture"><div class="waiting"><img src="./logo-akr-live-tv.png" alt=""><h2>OCZEKUJEMY NA TRANSMISJĘ</h2><p>Transmisja testowa AKR LIVE TV</p><button id="loadVideo">▶ Oglądaj transmisję</button></div></div><button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button></section><div class="controls"><button id="full" aria-label="Pełny ekran">⛶ PEŁNY EKRAN</button><a href="https://www.facebook.com/share/v/1HNpUmzJLj/" target="_blank" rel="noopener">FACEBOOK ↗</a><a class="home-link" href="https://akrwyniki.pl/">⌂ STRONA GŁÓWNA</a></div></div><aside><section class="panel" id="live-results"><div class="heading">WYNIKI LIVE</div><div class="stage" id="nazwa-imprezy"></div><div class="stage" id="status" role="status">Łączenie z systemem wyników…</div><div id="filters" hidden><div class="tv-filters"><label>ODCINEK<select id="wybor-os"><option value="1">OS1</option><option value="2">OS2</option><option value="3">OS3</option><option value="4">OS4</option><option value="5">OS5</option><option value="6">OS6</option></select></label><label>KLASA<select id="klasa"><option value="">GENERALNA</option></select></label></div><div class="tv-modes"><button id="na">WYNIK NA OS</button><button id="po">WYNIK PO OS</button></div><div class="stage" id="tytul"></div></div><div id="blad" role="alert"></div><div class="results" id="tabela"><div class="empty">Ładowanie wyników…</div></div><div class="stage" id="meta"></div><button class="action" id="results" hidden>KLASYFIKACJA GENERALNA ›</button></section><section class="panel" id="tv-announcements"><details><summary>📢 KOMUNIKATY ORGANIZATORA <span id="ann-count"></span></summary><div id="ann-list" aria-live="polite">Oczekiwanie na komunikaty…</div></details></section></aside></div></main><section id="ann-popup" hidden role="region" aria-label="Nowy komunikat organizatora"><strong>📢 KOMUNIKAT ORGANIZATORA</strong><div id="ann-popup-content" aria-live="assertive"></div><button id="ann-read" type="button">PRZECZYTANO</button></section><script>
-// Adres osadzonego odtwarzacza Facebooka uzupełnimy po testach.
-const FACEBOOK_EMBED_URL = 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F1HNpUmzJLj%2F&show_text=false&autoplay=false&playsinline=true&allowfullscreen=false';
-const screen=document.getElementById('screen'),full=document.getElementById('full');function sync(){const expanded=screen.classList.contains('expanded');full.textContent=expanded?'⛶ ZAMKNIJ':'⛶ PEŁNY EKRAN';full.setAttribute('aria-expanded',String(expanded));}function fallback(){screen.classList.toggle('expanded');document.body.classList.toggle('lock',screen.classList.contains('expanded'));sync();}full.addEventListener('click',fallback);document.getElementById('exit').onclick=fallback;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('expanded'))fallback()});const picture=document.getElementById('picture');const waiting=picture.innerHTML;function bindPlay(){document.getElementById('loadVideo').onclick=()=>{const f=document.createElement('iframe');f.src=FACEBOOK_EMBED_URL;f.title='AKR LIVE TV – Facebook';f.allow="autoplay; fullscreen 'none'; encrypted-media; picture-in-picture";f.allowFullscreen=false;picture.replaceChildren(f);};}bindPlay();
+
+#tv-facebook[aria-disabled="true"]{opacity:.45;pointer-events:none}
+</style></head><body><header><img src="./logo-akr-live-tv.png" alt="AKR LIVE TV"><div class="season"><span id="tv-live-label">TRANSMISJE LIVE</span> <span style="color:red">//</span></div></header><main><div class="layout"><div class="video-wrap"><section class="screen" id="screen" aria-label="Odtwarzacz transmisji"><div class="picture" id="picture"><div class="waiting"><img src="./logo-akr-live-tv.png" alt=""><h2>OCZEKUJEMY NA TRANSMISJĘ</h2><p id="tv-title">Sprawdzanie statusu transmisji…</p></div></div><button class="exit" id="exit" aria-label="Zamknij pełny ekran">✕</button></section><div id="tv-event-title" style="text-align:center;font-size:12px;overflow-wrap:anywhere"></div><div class="controls"><button id="full" aria-label="Pełny ekran">⛶ PEŁNY EKRAN</button><a id="tv-facebook" aria-disabled="true" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a><a class="home-link" href="https://akrwyniki.pl/">⌂ STRONA GŁÓWNA</a></div></div><aside><section class="panel" id="live-results"><div class="heading">WYNIKI LIVE</div><div class="stage" id="nazwa-imprezy"></div><div class="stage" id="status" role="status">Łączenie z systemem wyników…</div><div id="filters" hidden><div class="tv-filters"><label>ODCINEK<select id="wybor-os"><option value="1">OS1</option><option value="2">OS2</option><option value="3">OS3</option><option value="4">OS4</option><option value="5">OS5</option><option value="6">OS6</option></select></label><label>KLASA<select id="klasa"><option value="">GENERALNA</option></select></label></div><div class="tv-modes"><button id="na">WYNIK NA OS</button><button id="po">WYNIK PO OS</button></div><div class="stage" id="tytul"></div></div><div id="blad" role="alert"></div><div class="results" id="tabela"><div class="empty">Ładowanie wyników…</div></div><div class="stage" id="meta"></div><button class="action" id="results" hidden>KLASYFIKACJA GENERALNA ›</button></section><section class="panel" id="tv-announcements"><details><summary>📢 KOMUNIKATY ORGANIZATORA <span id="ann-count"></span></summary><div id="ann-list" aria-live="polite">Oczekiwanie na komunikaty…</div></details></section></aside></div></main><section id="ann-popup" hidden role="region" aria-label="Nowy komunikat organizatora"><strong>📢 KOMUNIKAT ORGANIZATORA</strong><div id="ann-popup-content" aria-live="assertive"></div><button id="ann-read" type="button">PRZECZYTANO</button></section><script>
+const TV_API='https://script.google.com/macros/s/AKfycbyD2CdeCX1WVC_SPg9u5hQnS4lH8TgzULWhhwctQtheqfNpuGWHw6eDVMq0l6klXNRa/exec';
+const screen=document.getElementById('screen'),full=document.getElementById('full');function sync(){const expanded=screen.classList.contains('expanded');full.textContent=expanded?'⛶ ZAMKNIJ':'⛶ PEŁNY EKRAN';full.setAttribute('aria-expanded',String(expanded));}function fallback(){screen.classList.toggle('expanded');document.body.classList.toggle('lock',screen.classList.contains('expanded'));sync();}full.addEventListener('click',fallback);document.getElementById('exit').onclick=fallback;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('expanded'))fallback()});const picture=document.getElementById('picture');
+const tvFacebook=document.getElementById('tv-facebook');
+const tvWaiting=picture.innerHTML;
+let tvUrl='',tvTitle='',tvBusy=false,tvSeq=0;
+function tvApply(payload){
+ const link=typeof payload?.facebook_url==='string'?payload.facebook_url.trim():'';
+ const valid=/^https:\/\/(?:(?:www|m|web|live)\.)?facebook\.com\/[^\s<>"\\]+$/i.test(link)||/^https:\/\/fb\.watch\/[^\s<>"\\]+$/i.test(link);
+ const next=payload?.ok===true&&payload.live===true&&valid?link:'';
+ tvTitle=String(payload?.tytul||'');
+ document.getElementById('tv-live-label').textContent=next?'TRANSMISJA LIVE':'TRANSMISJE LIVE';
+ document.getElementById('tv-event-title').textContent=tvTitle;
+ if(next){
+  tvFacebook.href=next;tvFacebook.removeAttribute('aria-disabled');
+  if(next!==tvUrl||!picture.querySelector('iframe')){
+   const f=document.createElement('iframe');
+   f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(next)+'&show_text=false&autoplay=false&playsinline=true&allowfullscreen=false';
+   f.title=tvTitle||'AKR LIVE TV – Facebook';f.allow="autoplay; fullscreen 'none'; encrypted-media; picture-in-picture";f.allowFullscreen=false;picture.replaceChildren(f);
+  }else{picture.querySelector('iframe').title=tvTitle||'AKR LIVE TV – Facebook';}
+ }else{
+  tvFacebook.removeAttribute('href');tvFacebook.setAttribute('aria-disabled','true');
+  if(!picture.querySelector('.waiting'))picture.innerHTML=tvWaiting;
+  picture.querySelector('#tv-title').textContent=payload?.ok===true?(tvTitle||'Transmisja jeszcze się nie rozpoczęła'):'Status transmisji niedostępny • ponawiamy połączenie.';
+ }
+ tvUrl=next;
+}
+function tvLoad(){
+ if(tvBusy)return;tvBusy=true;
+ const cb='AKRcallback_TV_'+Date.now()+'_'+(++tvSeq),s=document.createElement('script');let done=false;
+ const timer=setTimeout(()=>finish(null),8000);
+ function finish(payload){if(done)return;done=true;clearTimeout(timer);delete window[cb];s.remove();tvBusy=false;tvApply(payload);}
+ window[cb]=finish;s.onerror=()=>finish(null);s.src=TV_API+'?callback='+encodeURIComponent(cb)+'&_='+Date.now();document.head.appendChild(s);
+}
+tvLoad();setInterval(tvLoad,10000);
 </script><script>
 
 const selectedEvent='live',isDobrocinArchive=()=>false;
