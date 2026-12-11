@@ -520,6 +520,8 @@ function renderAnnouncements(){
 function selectAkrView(view){
  if(view==='rally' && selectedEvent==='live' && !window.akrLiveResultsEnabled){view='event';}
  document.body.classList.toggle('akr-season-active',view==='season');
+ document.documentElement.classList.toggle('akr-startlist-active',view==='startlist');
+ document.body.classList.toggle('akr-startlist-active',view==='startlist');
  for(const name of ['event','rally','entries','startlist','announcements','season']){
   const active=name===view;
   document.getElementById(name+'-view').hidden=!active;
@@ -903,4 +905,24 @@ body.akr-live-details #rally-view>.sticky-top.akr-pin {
 })();
 </script>
 <script src="/test-v2/akr-komunikaty.js?v=1" defer></script>
+<style id="akr-startlist-scroll-fix">
+/* Tylko lista startowa: naturalne przewijanie calego dokumentu. */
+html.akr-startlist-active,body.akr-startlist-active {
+ height:auto!important; min-height:100%!important;
+ overflow-x:hidden!important; overflow-y:auto!important;
+}
+body.akr-startlist-active {display:block!important;}
+body.akr-startlist-active .wrap {
+ display:block!important; height:auto!important; min-height:0!important;
+ overflow:visible!important; contain:none!important;
+}
+body.akr-startlist-active .wrap>.sticky-top {
+ position:static!important; top:auto!important; box-shadow:none!important;
+}
+body.akr-startlist-active #startlist-view:not([hidden]) {
+ height:auto!important; min-height:0!important; max-height:none!important;
+ overflow:visible!important; overscroll-behavior:auto!important;
+ -webkit-overflow-scrolling:auto; touch-action:pan-y;
+}
+</style>
 </body></html>
