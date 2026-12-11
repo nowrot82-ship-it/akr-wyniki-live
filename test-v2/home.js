@@ -258,6 +258,15 @@ function renderSettings(payload) {
   startListPublished = isTrue(cfg.pokaz_liste_startowa);
   updateStartListLinks();
 
+  const eventSection = document.querySelector(".upcoming");
+  if (eventSection) {
+    if (isFalse(cfg.pokaz_rajd)) {
+      eventSection.style.setProperty("display", "none", "important");
+    } else {
+      eventSection.style.removeProperty("display");
+    }
+  }
+
   if (isFalse(cfg.pokaz_rajd)) {
     setConnection(
       "Organizator nie opublikował jeszcze nowego wydarzenia."
