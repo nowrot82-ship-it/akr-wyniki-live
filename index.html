@@ -42,6 +42,22 @@
     .akr-tv-copy small { font-size:11px; color:#ccc; margin-top:4px; }
     .akr-tv-live { color:#fff; background:#c51620; padding:4px 8px; border-radius:5px; font-size:12px; font-weight:800; white-space:nowrap; }
     .akr-tv-live[hidden] { display:none !important; }
+
+    /* Niezalezna karta informacji ogolnych */
+    #general-info { margin: 0 0 20px; }
+    #general-info [hidden], #general-info[hidden] { display: none !important; }
+    #general-info .general-card { padding: clamp(14px, 3vw, 24px); border: 1px solid #b89446; border-radius: 12px; background: #151518; color: #fff; overflow-wrap: anywhere; }
+    #general-info .general-heading { color: #e6c46e; font-weight: 800; font-size: 14px; letter-spacing: .06em; text-align: center; margin: 0 0 12px; }
+    #general-info .general-title { font-size: clamp(20px, 4vw, 30px); text-align: center; margin: 12px 0; }
+    #general-info img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    #general-info .general-short { text-align: center; line-height: 1.6; white-space: pre-line; }
+    #general-info .general-button { display: block; box-sizing: border-box; width: 100%; padding: 14px; margin-top: 12px; border-radius: 8px; background: #b71923; color: #fff; text-align: center; text-decoration: none; font-weight: 800; cursor: pointer; }
+    #general-info summary.general-button { background: #d6b052; color: #111; list-style: none; }
+    #general-info summary::-webkit-details-marker { display: none; }
+    #general-info summary::after { content: ' ▾'; }
+    #general-info details[open] summary::after { content: ' ▴'; }
+    #general-info .general-description { white-space: pre-wrap; line-height: 1.65; padding: 14px 0; }
+    #general-info .general-signature { color: #ccc; text-align: center; font-size: 13px; white-space: pre-line; margin: 16px 0 0; }
   </style>
 </head>
 
@@ -95,6 +111,22 @@
         <span class="akr-tv-live" id="akr-tv-live" hidden>● LIVE</span>
         <span aria-hidden="true">❯</span>
       </a>
+
+      <!-- INFORMACJE OGÓLNE — niezależne od rajdu -->
+      <section id="general-info" aria-label="Informacje ogólne" hidden>
+        <div class="general-card">
+          <p id="general-heading" class="general-heading" hidden></p>
+          <img id="general-image" alt="Grafika informacji ogólnej" decoding="async" hidden>
+          <h2 id="general-title" class="general-title" hidden></h2>
+          <p id="general-short" class="general-short" hidden></p>
+          <a id="general-link" class="general-button" hidden></a>
+          <details id="general-details" hidden>
+            <summary id="general-summary" class="general-button">CZYTAJ WIĘCEJ</summary>
+            <div id="general-description" class="general-description"></div>
+          </details>
+          <p id="general-signature" class="general-signature" hidden></p>
+        </div>
+      </section>
 
       <!-- NADCHODZĄCE WYDARZENIE -->
       <section class="upcoming" aria-label="Nadchodzące wydarzenie">
@@ -420,7 +452,7 @@
   </script>
 
   <!-- DZIAŁAJĄCA LOGIKA WYDARZENIA Z TEST-V2 -->
-  <script src="/test-v2/home.js?v=3.1" defer></script>
+  <script src="/test-v2/home.js?v=3.2" defer></script>
 
 <script src="/test-v2/akr-komunikaty.js?v=4" defer></script>
 
