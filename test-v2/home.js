@@ -250,7 +250,60 @@ const startListObserver = new MutationObserver(updateStartListLinks);
 startListObserver.observe(document.body, { childList: true, subtree: true });
 updateStartListLinks();
 
+// INFORMACJE OGÓLNE — niezależne od ustawień rajdu.
+function renderGeneralInfo(payload) {
+  const section = $("general-info");
+  if (!section) return;
+  section.hidden = true;
+  const cfg = payload?.informacje_ogolne;
+  if (payload?.ok === false || !cfg || !isTrue(cfg.pokaz_informacje)) return;
+
+  function putText(id, value) {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = asText(value);
+    el.hidden = !el.textContent;
+  }
+  putText("general-heading", cfg.naglowek);
+  putText("general-title", cfg.tytul);
+  putText("general-short", cfg.krotki_opis);
+  putText("general-signature", cfg.podpis);
+
+  const image = $("general-image");
+  const imageUrl = safeUrl(cfg.grafika_url);
+  image.hidden = !imageUrl;
+  image.onerror = () => { image.hidden = true; };
+  if (imageUrl) image.src = imageUrl;
+  else image.removeAttribute("src");
+
+  const link = $("general-link");
+  const linkUrl = safeUrl(cfg.przycisk_1_url);
+  link.textContent = asText(cfg.przycisk_1_tekst);
+  link.hidden = !linkUrl || !link.textContent;
+  if (!link.hidden) link.href = linkUrl;
+  else link.removeAttribute("href");
+
+  const details = $("general-details");
+  const description = $("general-description");
+  const text = asText(cfg.opis).replace(/<br\s*\/?\s*>/gi, "\n");
+  description.replaceChildren();
+  // Bezpieczne formatowanie **pogrubienia** bez innerHTML.
+  text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strong = document.createElement("strong");
+      strong.textContent = part.slice(2, -2);
+      description.appendChild(strong);
+    } else {
+      description.appendChild(document.createTextNode(part));
+    }
+  });
+  details.hidden = !text;
+  $("general-summary").textContent = asText(cfg.przycisk_2_tekst) || "CZYTAJ WIĘCEJ";
+  section.hidden = false;
+}
+
 function renderSettings(payload) {
+  renderGeneralInfo(payload);
   const cfg = findSettings(payload);
 
   // W arkuszu/API potrzebne pole pokaz_liste_startowa.
